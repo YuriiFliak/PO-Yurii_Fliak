@@ -1,0 +1,20 @@
+ion-list {
+  max-width: 500px;
+  margin: auto;
+}
+
+ion-item {
+  margin-bottom: 15px;
+}
+
+ion-button {
+  max-width: 500px;
+  margin: 20px auto;
+  --border-radius: 12px;
+  --background: var(--ion-color-primary);
+}
+
+ion-note {
+  display: block;
+  margin-bottom: 10px;
+}
