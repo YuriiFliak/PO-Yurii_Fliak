@@ -1,0 +1,10 @@
+<ion-button
+  [color]="estado === 'reposo' ? color : 'warning'"
+  [disabled]="disabled"
+  (click)="pulsar()">
+
+  <span aria-live="polite">
+    {{ estado === 'reposo' ? texto : textoConfirmacion }}
+  </span>
+
+</ion-button>

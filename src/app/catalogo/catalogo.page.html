@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Catálogo de componentes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <h2>Botón por defecto</h2>
+
+  <app-boton-confirmacion
+    (confirmado)="registrarEvento('Por defecto', 'Confirmado')"
+    (cancelado)="registrarEvento('Por defecto', 'Cancelado')"
+    (estadoCambio)="registrarEvento('Por defecto', $event)">
+  </app-boton-confirmacion>
+
+  <h2>Botón personalizado</h2>
+
+  <app-boton-confirmacion
+    texto="Borrar"
+    textoConfirmacion="¿Eliminar?"
+    color="danger"
+    [tiempoEspera]="5000"
+    (confirmado)="registrarEvento('Personalizado', 'Confirmado')"
+    (cancelado)="registrarEvento('Personalizado', 'Cancelado')"
+    (estadoCambio)="registrarEvento('Personalizado', $event)">
+  </app-boton-confirmacion>
+
+  <h2>Botón deshabilitado</h2>
+
+  <app-boton-confirmacion
+    texto="Deshabilitado"
+    [disabled]="true"
+    (confirmado)="registrarEvento('Deshabilitado', 'Confirmado')"
+    (cancelado)="registrarEvento('Deshabilitado', 'Cancelado')"
+    (estadoCambio)="registrarEvento('Deshabilitado', $event)">
+  </app-boton-confirmacion>
+
+  <h2>Registro de eventos</h2>
+
+  <ion-list>
+    @for (evento of eventos; track $index) {
+      <ion-item>
+        {{ evento }}
+      </ion-item>
+    }
+  </ion-list>
+
+</ion-content>
